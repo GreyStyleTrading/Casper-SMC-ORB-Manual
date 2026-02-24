@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casper SMC ORB EA - Installation Manual</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);
+            color: #e0e0e0;
+            font-family: 'Rajdhani', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(0,245,255,0.1) 0%, transparent 100%);
+            border-bottom: 2px solid #00f5ff;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #00f5ff, #ff00ff, #39ff14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: #00f5ff;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+        }
+        
+        .section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(0,245,255,0.2);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f5ff;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,245,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #39ff14;
+            font-size: 1.3rem;
+            margin: 30px 0 15px 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255,0,0,0.1) 0%, rgba(255,100,0,0.1) 100%);
+            border: 2px solid #ff0040;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .warning-box h3 {
+            color: #ff0040;
+            margin-top: 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .code-box {
+            background: #0a0a0f;
+            border: 1px solid #00f5ff;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: #39ff14;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 0.95rem;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(0,245,255,0.05);
+            border-radius: 10px;
+            border-left: 4px solid #00f5ff;
+        }
+        
+        .step-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #00f5ff;
+            margin-right: 20px;
+            min-width: 50px;
+        }
+        
+        .step-content { flex: 1; }
+        
+        .step-content h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .setting-row {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(0,245,255,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .setting-name {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f5ff;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .setting-default {
+            color: #888;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        
+        .setting-desc {
+            color: #ccc;
+            margin-top: 10px;
+        }
+        
+        .url-box {
+            background: linear-gradient(135deg, rgba(0,245,255,0.1) 0%, rgba(255,0,255,0.1) 100%);
+            border: 2px solid #00f5ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .url-box h3 {
+            color: #00f5ff;
+            margin-top: 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .url-text {
+            font-family: 'Courier New', monospace;
+            color: #39ff14;
+            font-size: 1.1rem;
+            word-break: break-all;
+            margin: 15px 0;
+            padding: 15px;
+            background: #0a0a0f;
+            border-radius: 5px;
+        }
+        
+        .note {
+            background: rgba(255,215,0,0.1);
+            border-left: 4px solid #ffd700;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .note strong { color: #ffd700; }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid rgba(0,245,255,0.3);
+            margin-top: 50px;
+        }
+        
+        .emoji { font-size: 1.2em; }
+        
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 10px 0; }
+        
+        a {
+            color: #00f5ff;
+            text-decoration: none;
+        }
+        
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>Casper SMC ORB EA</h1>
+            <p class="subtitle">Complete Installation & Setup Manual</p>
+        </div>
+
+        <div class="warning-box">
+            <h3><span class="emoji">⚠️</span> CRITICAL: WATCH THE VIDEO FIRST</h3>
+            <p>Before installing this EA, you MUST watch the complete setup video:</p>
+            <p style="margin-top: 15px;"><a href="https://youtu.be/LwR8a4DzMZU?si=kI1HZ9tgdIfH6X0m" target="_blank" style="color: #00f5ff; font-size: 1.1rem;">https://youtu.be/LwR8a4DzMZU?si=kI1HZ9tgdIfH6X0m</a></p>
+            <p style="margin-top: 15px;">This EA can be unprofitable with wrong settings. The video shows the EXACT configuration that works.</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">📥</span> Step 1: Download & Install</h2>
+            
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Download the EA File</h4>
+                    <p>After downloading from Whop, you'll have a file named:</p>
+                    <div class="code-box">CasperSMC_5Min_ORB.ex5</div>
+                    
+                    <p><strong>This is a compiled EA (.ex5 file)</strong> — you do NOT need to compile anything. Just copy it to the right folder.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Open MetaTrader 5 Data Folder</h4>
+                    <p>In MT5, click the menu:</p>
+                    <div class="code-box">File → Open Data Folder</div>
+                    <p>This opens your MT5 directory in Windows Explorer</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Navigate to the Experts Folder</h4>
+                    <p>In the Data Folder, open:</p>
+                    <div class="code-box">MQL5 → Experts</div>
+                    <p>This is where all Expert Advisors live</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Copy the EA File (NO COMPILATION NEEDED)</h4>
+                    <p>Copy <strong>CasperSMC_5Min_ORB.ex5</strong> into the Experts folder:</p>
+                    <ol>
+                        <li>Right-click the file → Copy (or Ctrl+C)</li>
+                        <li>Go to the Experts folder window</li>
+                        <li>Right-click → Paste (or Ctrl+V)</li>
+                    </ol>
+                    
+                    <div class="note">
+                        <strong>Important:</strong> You do NOT need to compile anything. The .ex5 file is already compiled and ready to use.
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h4>Refresh MT5 Navigator</h4>
+                    <p>In MT5 Navigator panel (left side):</p>
+                    <ol>
+                        <li>Right-click anywhere in Navigator</li>
+                        <li>Click <strong>"Refresh"</strong></li>
+                        <li>Find <strong>CasperSMC_5Min_ORB</strong> under Expert Advisors</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">🔧</span> Step 2: Configure MT5 Settings</h2>
+            
+            <div class="url-box">
+                <h3>ALLOW THIS URL IN MT5</h3>
+                <p>Copy and paste this URL exactly into MT5 Tools:</p>
+                <div class="url-text">https://greystyle-license-api.greystylefx.workers.dev</div>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #888;">(This allows the EA to communicate with the license server for free users)</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Open MT5 Options</h4>
+                    <div class="code-box">Tools → Options</div>
+                    <p>(or press Ctrl+O)</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Navigate to Expert Advisors Tab</h4>
+                    <p>In the left menu, click:</p>
+                    <div class="code-box">Expert Advisors</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Enable These Options</h4>
+                    <p>Check ALL of these boxes:</p>
+                    <ul>
+                        <li><strong>☑ Allow automated trading</strong></li>
+                        <li><strong>☑ Allow DLL imports</strong></li>
+                        <li><strong>☑ Allow WebRequest for listed URL</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Add the URL</h4>
+                    <p>In the "WebRequest" section at the bottom:</p>
+                    <ol>
+                        <li>Click in the text box</li>
+                        <li>Paste this URL exactly:</li>
+                    </ol>
+                    <div class="code-box">https://greystyle-license-api.greystylefx.workers.dev</div>
+                    <ol start="3">
+                        <li>Click <strong>Add</strong></li>
+                        <li>Click <strong>OK</strong> to save</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>IMPORTANT:</strong> The EA will NOT work without this URL allowed. If you get "URL not allowed" errors, come back to this step.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">📊</span> Step 3: Attach to Chart</h2>
+            
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Open Your Trading Chart</h4>
+                    <p>Attach the EA to any chart on the M5 (5-minute) timeframe.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Attach the EA</h4>
+                    <p>In Navigator panel:</p>
+                    <ol>
+                        <li>Expand <strong>Expert Advisors</strong></li>
+                        <li>Find <strong>CasperSMC_5Min_ORB</strong></li>
+                        <li>Drag it onto your chart OR double-click</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Enter Your License Key</h4>
+                    <p>In the popup window, go to the <strong>"LICENSE"</strong> section:</p>
+                    <ul>
+                        <li>Paste your license key from Whop</li>
+                        <li>The key format: <code>G-XXXXXXXX-XXXXXXXX-XXXXXXW</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Enable Automated Trading</h4>
+                    <p>Go to the <strong>"Common"</strong> tab:</p>
+                    <ul>
+                        <li>Check <strong>☑ Allow Algo Trading</strong></li>
+                        <li>Check <strong>☑ Allow live trading</strong></li>
+                        <li>Click <strong>OK</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h4>Verify It's Running</h4>
+                    <p>You should see:</p>
+                    <ul>
+                        <li><strong>Blue algo trading icon</strong> in top-right corner of chart</li>
+                        <li>"LICENSE OK" label on chart</li>
+                        <li>GreyStyle dashboard in top-left corner</li>
+                    </ul>
+                    <div class="note">
+                        <strong>No blue icon?</strong> Check Tools → Options → Expert Advisors and make sure "Allow automated trading" is checked. Also click the "Algo Trading" button in the toolbar.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">⚙️</span> Input Settings Explained</h2>
+            
+            <h3>LICENSE</h3>
+            
+            <div class="setting-row">
+                <div class="setting-name">License Key</div>
+                <div class="setting-desc">
+                    Your GreyStyle license key from Whop. Format: <code>G-XXXXXXXX-XXXXXXXX-XXXXXXW</code>. <strong>Required for the EA to run.</strong> The EA validates against the GreyStyle server every 30 seconds.
+                </div>
+            </div>
+
+            <h3>LIVE SESSION (BROKER SERVER TIME)</h3>
+            
+            <div class="note">
+                <strong>IMPORTANT:</strong> These times are in YOUR BROKER'S SERVER TIME (shown on your MT5 chart), not your local time or EST. Check what time your chart shows for NY open and set accordingly.
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Session Start Hour</div>
+                <div class="setting-desc">
+                    Hour when your trading session begins (broker server time). <strong>Example:</strong> If your MT5 chart shows 16:30 for NY 9:30 AM open, set this to 16. Use 24-hour format.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Session Start Minute</div>
+                <div class="setting-desc">
+                    Minute when your trading session begins. Usually 30 for :30 sessions (like NY open at 9:30).
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Session End Hour</div>
+                <div class="setting-desc">
+                    Hour when trading stops for the day. The EA will close any open positions at this time and stop taking new trades.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Session End Minute</div>
+                <div class="setting-desc">
+                    Minute when trading stops. Usually 0 for on-the-hour endings.
+                </div>
+            </div>
+
+            <h3>REJECTION CANDLE FILTERS</h3>
+
+            <div class="setting-row">
+                <div class="setting-name">Require Candle Color</div>
+                <div class="setting-desc">
+                    When enabled, the retest candle must be the same color as the breakout direction (green for long entries, red for short entries). <strong>Recommended: Keep ON</strong> for higher probability setups.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Require Min Body</div>
+                <div class="setting-desc">
+                    Enable minimum body size filter for retest candles. When ON, the EA will reject retest candles that are too small (dojis, indecision candles).
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Min Body Pips</div>
+                <div class="setting-desc">
+                    Minimum retest candle body size in pips. Only active if "Require Min Body" is true. <strong>Example:</strong> 3.0 means the candle body must be at least 3 pips.
+                </div>
+            </div>
+
+            <h3>RISK MANAGEMENT (CRITICAL SECTION)</h3>
+
+            <div class="setting-row">
+                <div class="setting-name">Risk Per Trade</div>
+                <div class="setting-desc">
+                    Percentage of account balance to risk per trade. <strong>Recommended: 0.5-1.0%</strong> for live accounts. Set to 0 to use Fixed Lot Size instead. The EA automatically calculates position size based on your stop loss distance.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Risk Reward Ratio</div>
+                <div class="setting-desc">
+                    Fixed risk-to-reward ratio for all trades. Default 2.0 means 2:1 reward-to-risk. Stop loss is placed at the ORB midpoint (50%), and take profit is calculated automatically based on this ratio.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Fixed Lot Size</div>
+                <div class="setting-desc">
+                    Fixed lot size to use when "Risk Per Trade" is set to 0. <strong>Only used if Risk% = 0.</strong> Otherwise, the EA calculates lots automatically based on risk percentage.
+                </div>
+            </div>
+
+            <h3>VISUALIZATION</h3>
+
+            <div class="setting-row">
+                <div class="setting-name">Show ORB Box</div>
+                <div class="setting-desc">
+                    Draws horizontal lines showing the ORB high, low, and midpoint (50%) levels on your chart. <strong>Green line</strong> = ORB high, <strong>Red line</strong> = ORB low, <strong>Yellow dashed line</strong> = Midpoint (your stop loss level).
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Show Signals</div>
+                <div class="setting-desc">
+                    Draws arrows on chart where entries occur. <strong>Green arrow</strong> = Long entry, <strong>Red arrow</strong> = Short entry. Makes it easy to see trade history at a glance.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Show Risk Reward</div>
+                <div class="setting-desc">
+                    Draws colored boxes showing your risk zone (entry to stop loss) and reward zone (entry to take profit). The red box shows what you're risking, the blue box shows your profit target.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">ORB High Color</div>
+                <div class="setting-desc">
+                    Color for the ORB high line. Default is bright green.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">ORB Low Color</div>
+                <div class="setting-desc">
+                    Color for the ORB low line. Default is red.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">ORB Mid Color</div>
+                <div class="setting-desc">
+                    Color for the ORB midpoint line (where your stop loss is placed). Default is yellow dashed line.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Risk Box Color</div>
+                <div class="setting-desc">
+                    Fill color for the risk zone box (entry price to stop loss).
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Reward Box Color</div>
+                <div class="setting-desc">
+                    Fill color for the reward zone box (entry price to take profit).
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Box Transparency</div>
+                <div class="setting-desc">
+                    Transparency level for risk/reward boxes. <strong>0 = fully opaque</strong>, <strong>255 = invisible</strong>. Default 80 gives a nice semi-transparent fill so you can still see price action through the boxes.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">🎯</span> How the Strategy Works</h2>
+            
+            <h3>The ORB (Opening Range Breakout) Concept</h3>
+            
+            <p>Casper trades the <strong>5-Minute Opening Range Breakout</strong> with Smart Money Concepts:</p>
+
+            <ol>
+                <li><strong>ORB Formation:</strong> The first 5-minute candle after session open establishes the range (high and low)</li>
+                <li><strong>Breakout:</strong> Price breaks above the ORB high (bullish) or below ORB low (bearish)</li>
+                <li><strong>Retest:</strong> Price comes back to test the broken level (wick touches, close outside)</li>
+                <li><strong>Entry:</strong> Enter on confirmed retest candle that passes filters</li>
+                <li><strong>Stop Loss:</strong> Placed at ORB midpoint (50% of the range)</li>
+                <li><strong>Take Profit:</strong> Fixed 2:1 (or your chosen R:R) from entry</li>
+            </ol>
+
+            <h3>Rejection Candle Filters</h3>
+
+            <p>Not every retest is a good entry. Casper filters for:</p>
+
+            <ul>
+                <li><strong>Candle Color:</strong> Retest candle must match breakout direction (bullish retest for longs)</li>
+                <li><strong>Body Size:</strong> Optional filter to reject tiny doji candles (indecision)</li>
+            </ul>
+
+            <h3>One Trade Per Day</h3>
+
+            <p>Casper takes <strong>ONLY ONE TRADE per day</strong>. Once a trade is taken (win or loss), the EA stops until the next session. This prevents overtrading and revenge trading.</p>
+
+            <h3>Session End Behavior</h3>
+
+            <p>At session end time, Casper:</p>
+            <ul>
+                <li>Closes any open position immediately</li>
+                <li>Stops looking for new entries</li>
+                <li>Resets for next trading day</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">🎯</span> Recommended Starting Settings</h2>
+            
+            <div class="note">
+                <strong>CONSERVATIVE START (Demo Testing)</strong>
+            </div>
+            
+            <div class="code-box">Risk Per Trade: 0.5
+Risk Reward Ratio: 2.0
+Require Candle Color: true
+Require Min Body: false
+Show ORB Box: true
+Show Signals: true
+Show Risk Reward: true
+            </div>
+
+            <div class="note">
+                <strong>AGGRESSIVE (After Demo Success)</strong>
+            </div>
+            
+            <div class="code-box">Risk Per Trade: 1.0
+Risk Reward Ratio: 2.0
+Require Candle Color: true
+Require Min Body: true
+Min Body Pips: 3.0
+            </div>
+
+            <div class="warning-box">
+                <h3><span class="emoji">⚠️</span> NEVER SKIP DEMO TESTING</h3>
+                <p>Run Casper on demo for at least 2 weeks before going live. Test different pairs, session times, and rejection filters. Every broker's spreads and execution differ. What works on one account may not work on another.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">🆘</span> Troubleshooting</h2>
+            
+            <div class="setting-row">
+                <div class="setting-name">"LICENSE" Error or "Invalid License Key"</div>
+                <div class="setting-desc">
+                    Make sure you entered the license key exactly as shown in Whop. Format should be: <code>G-XXXXXXXX-XXXXXXXX-XXXXXXW</code>. Check for extra spaces. Also verify the URL is allowed in Tools → Options.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">"URL Not Allowed" Error</div>
+                <div class="setting-desc">
+                    Go to Tools → Options → Expert Advisors → Add this URL:<br>
+                    <code>https://greystyle-license-api.greystylefx.workers.dev</code><br>
+                    Then restart MT5.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">No Blue Icon on Chart</div>
+                <div class="setting-desc">
+                    Check: Tools → Options → Expert Advisors → "Allow automated trading" must be checked. Also click the "Algo Trading" button in the toolbar (top of MT5 window). You should see a <strong>blue algo trading icon</strong> in the top-right corner of the chart.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">EA Not Taking Trades</div>
+                <div class="setting-desc">
+                    Check these:
+                    <ul>
+                        <li>Are you within the session time window?</li>
+                        <li>Has the ORB formed yet? (First 5-min candle must complete)</li>
+                        <li>Did price break out AND retest properly?</li>
+                        <li>Is candle color filter rejecting the retest?</li>
+                        <li>Did you already take a trade today? (One per day limit)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">ORB Lines Not Showing</div>
+                <div class="setting-desc">
+                    Make sure "Show ORB Box" is set to true in settings. Also check that you're in the trading session time—the ORB only forms after session start.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-name">Trades Closing Immediately</div>
+                <div class="setting-desc">
+                    Check your stop loss distance. If SL is too tight or inside spread, the trade will close. The stop is placed at the ORB midpoint—if price is already past that level, SL will trigger immediately.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="emoji">🔗</span> Quick Links</h2>
+            
+            <ul>
+                <li><strong>Setup Video (WATCH FIRST):</strong> <a href="https://youtu.be/LwR8a4DzMZU?si=kI1HZ9tgdIfH6X0m">https://youtu.be/LwR8a4DzMZU?si=kI1HZ9tgdIfH6X0m</a></li>
+                <li><strong>Free Discord:</strong> discord.gg/JWW5rpfWmM</li>
+                <li><strong>GreyStyle Shop:</strong> whop.com/grey-style-trading</li>
+                <li><strong>YouTube:</strong> youtube.com/@GreyStyleTrading</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p style="color: #00f5ff; font-family: 'Orbitron', sans-serif; font-size: 1.2rem;">
+                ⚡️ Trade Smart. Trade Safe. Let's Get It. 💀
+            </p>
+            <p style="margin-top: 20px;">
+                GreyStyle Trading | Casper SMC ORB EA v1.02
+            </p>
+        </div>
+    </div>
+</body>
+</html>
