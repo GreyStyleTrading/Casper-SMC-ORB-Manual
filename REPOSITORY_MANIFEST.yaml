@@ -1,0 +1,22 @@
+repository: GreyStyleTrading/Casper-SMC-ORB-Manual
+domain: trading
+purpose: Public Casper SMC ORB EA installation manual
+status: ACTIVE
+canonical_role: CANONICAL
+default_branch: main
+source_of_truth_for:
+  - public installation HTML
+not_source_of_truth_for:
+  - EA source code
+  - business operations
+upstream: []
+downstream:
+  - GitHub Pages
+production_dependencies:
+  - GitHub Pages on this public repository
+important_paths:
+  - index.html
+legacy_paths: []
+archive_policy: Keep index.html at repository root.
+last_audited: 2026-08-26
+notes: Only public repository in the GreyStyleTrading account as of 2026-08-26.
